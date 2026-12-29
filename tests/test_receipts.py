@@ -9,7 +9,7 @@ INDEX = Index(load(Path(__file__).parent.parent / "handbook"))
 
 
 def test_scores_do_not_regress():
-    floor = {"answerable": 14, "unanswerable": 9, "true_claims": 7, "false_claims": 7}
+    floor = {"answerable": 14, "unanswerable": 9, "true_claims": 7, "false_claims": 10}
     assert {k: v[0] >= floor[k] for k, v in score().items()} == dict.fromkeys(floor, True)
 
 
@@ -40,3 +40,15 @@ def test_contractions_count_as_negation():
 
 def test_empty_claim_is_not_supported():
     assert not verify("It is what it is.", "Pets are not allowed at the lodge.").ok
+
+
+@pytest.mark.parametrize(
+    ("claim", "source"),
+    [
+        ("The ferry leaves on Friday.", "The ferry leaves on Monday."),
+        ("Open from 9 to 5.", "Open from 5 to 9."),
+        ("Members get a full refund.", "Members get a half refund."),
+    ],
+)
+def test_swapped_values_are_caught(claim, source):
+    assert not verify(claim, source).ok

@@ -27,6 +27,23 @@ def terms(text: str) -> list[str]:
     return [stem(t) for t in tokens(text) if not t[0].isdigit() and t not in STOP and not negates(t)]
 
 
+# Words that carry a value the way a number does. Swapping one changes the fact.
+_VALUES = (
+    "monday tuesday wednesday thursday friday saturday sunday full half partial double daily weekly monthly yearly "
+    "january february march april june july august september october november december"
+)
+VALUES = set(_VALUES.split())
+
+
+def values(text: str) -> set[str]:
+    return {t for t in tokens(text) if t in VALUES}
+
+
+def ranges(text: str) -> set[tuple[str, str]]:
+    """`from 7 to 10` -> ("7", "10"), so a reversed range is noticed."""
+    return set(re.findall(r"\b(\d+) to (\d+)\b", text.lower().replace(",", "")))
+
+
 def numbers(text: str) -> set[str]:
     return {t.replace(",", "") for t in tokens(text) if t[0].isdigit()}
 

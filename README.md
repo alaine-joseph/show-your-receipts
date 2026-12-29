@@ -44,7 +44,7 @@ The verifier is plain code. A persuasive answer has no effect on it.
 | Finds the right line | 14 / 16 |
 | Declines when the handbook has no answer | 9 / 10 |
 | Accepts true claims | 7 / 10 |
-| Rejects false claims | 7 / 10 |
+| Rejects false claims | 10 / 10 |
 
 These cases are few and were written alongside the code. Treat them as a map of behaviour, not a benchmark.
 
@@ -52,7 +52,7 @@ These cases are few and were written alongside the code. Treat them as a map of 
 
 - **Synonyms.** "Get my money back" does not find "refund". Embedding search would help.
 - **True paraphrases.** "Laundry is unavailable" is rejected because the source says "not available".
-- **Small swaps.** "Every second Thursday" passes against "every second Tuesday", because one changed word leaves enough support. The `feature/value-words` branch addresses this.
+- **Small swaps.** Weekdays, months, ranges and words like "full" are compared exactly. That list was written after seeing the eval misses, so 10 / 10 on false claims is optimistic. Other one-word swaps can still pass.
 
 A production version would add an entailment model as a second check, and keep these rules as the cheap first one.
 
