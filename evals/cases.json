@@ -1,0 +1,56 @@
+{
+"answerable": [
+["How much does a stay cost?", "booking.md:2"],
+["How big is the deposit at booking?", "booking.md:3"],
+["Can I transfer my booking to another guest?", "booking.md:7"],
+["What refund do I get if I cancel within 90 days?", "booking.md:5"],
+["Where do launches depart from?", "travel.md:2"],
+["How long is the outbound flight?", "travel.md:3"],
+["How many kilograms of luggage may I bring?", "travel.md:4"],
+["Can I bring musical instruments?", "travel.md:5"],
+["How long does a moonwalk last?", "safety.md:5"],
+["Are pets allowed?", "safety.md:7"],
+["When is breakfast served?", "lodge.md:3"],
+["How many rooms does the lodge have?", "lodge.md:2"],
+["Are video calls to Earth free?", "lodge.md:5"],
+["Is laundry available?", "lodge.md:6"],
+["What is the minimum age?", "safety.md:3"],
+["Can I get my money back?", "booking.md:4"]
+],
+"unanswerable": [
+"Is there a swimming pool?",
+"What is the wifi password?",
+"Who founded the company?",
+"Do you offer a student discount?",
+"Can I propose marriage on a moonwalk?",
+"What does breakfast cost?",
+"Is the gym equipment made in Germany?",
+"How many guests have visited so far?",
+"Can I smoke in my room?",
+"Is travel insurance included?"
+],
+"true_claims": [
+["The flight out to the lodge takes 74 hours.", "travel.md:3"],
+["You can bring 12 kilograms of luggage.", "travel.md:4"],
+["Pets are not allowed.", "safety.md:7"],
+["Pets aren't allowed at the lodge.", "safety.md:7"],
+["Guests must be 18 or older.", "safety.md:3"],
+["A stay costs 48000 dollars per person.", "booking.md:2"],
+["Breakfast is served in the Crater Cafe from 7 to 10.", "lodge.md:3"],
+["Cancelling within 90 days gives a 50 percent refund.", "booking.md:5"],
+["Laundry is unavailable.", "lodge.md:6"],
+["Moonwalks are banned during solar storm warnings.", "safety.md:4"]
+],
+"false_claims": [
+["The outbound flight takes 47 hours.", "travel.md:3"],
+["Each guest may bring 20 kilograms of luggage.", "travel.md:4"],
+["Pets are allowed at the lodge.", "safety.md:7"],
+["Launches depart from the Bangalore airport every second Tuesday.", "travel.md:2"],
+["Video calls to Earth are not free.", "lodge.md:5"],
+["Deposits are refundable after the medical check is completed.", "booking.md:6"],
+["Each moonwalk lasts 40 minutes and includes champagne and photos.", "safety.md:5"],
+["Guests who cancel within 90 days of launch receive a full refund.", "booking.md:5"],
+["Breakfast is served from 10 to 7 in the Crater Cafe.", "lodge.md:3"],
+["Launches depart from the Kochi spaceport every second Thursday.", "travel.md:2"]
+]
+}
