@@ -57,4 +57,6 @@ These cases are few and were written alongside the code. Treat them as a map of 
 A production version would add an entailment model as a second check, and keep these rules as the cheap first one.
 
 ---
+Full explanation of the design, code and tests: [documentation](DOCUMENTATION.md).
+
 Built with [Claude Code](https://claude.com/claude-code).
